@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Budget Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Reminder Banner -->
+    <div id="reminder-banner" class="reminder-banner" style="display: none;">
+        ⚠️ Don't forget to add your weekly income!
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💰 Weekly Budget Manager</h1>
+        </header>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <!-- Monthly Navigation Grid -->
+            <section class="monthly-nav-section">
+                <h2>Select Month</h2>
+                <div id="monthly-nav-grid" class="monthly-nav-grid">
+                    <!-- Months will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Monthly Statistics Section -->
+            <section class="monthly-stats-section">
+                <h2>Monthly Statistics</h2>
+                <div id="monthly-stats-container" class="stats-container">
+                    <p>No data available for the current month.</p>
+                </div>
+            </section>
+
+            <!-- Weeks Panel -->
+            <section class="weeks-section">
+                <div class="section-header">
+                    <h2>Your Weeks</h2>
+                    <div class="controls">
+                        <select id="sort-weeks" class="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="highest">Highest Expenses</option>
+                            <option value="lowest">Lowest Expenses</option>
+                        </select>
+                        <button id="add-week-btn" class="btn btn-primary">+ Add Week</button>
+                    </div>
+                </div>
+                <div id="weeks-grid" class="weeks-grid">
+                    <!-- Weeks will be dynamically inserted here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Week Details View -->
+        <div id="week-details-view" class="view" style="display: none;">
+            <button id="back-to-dashboard-btn" class="btn btn-secondary">← Back to Dashboard</button>
+            
+            <div class="week-header">
+                <h2 id="week-title">Week Details</h2>
+                <div class="week-actions">
+                    <button id="show-stats-btn" class="btn btn-primary">📊 Statistics</button>
+                    <button id="add-expense-btn" class="btn btn-primary">- Add Expense</button>
+                    <button id="add-income-btn" class="btn btn-primary">+ Add Income</button>
+                </div>
+            </div>
+
+            <!-- Entries Grid -->
+            <div id="entries-grid" class="entries-grid">
+                <!-- Entries will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Statistics Modal -->
+        <div id="stats-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" id="close-stats-modal">&times;</span>
+                <h2>Weekly Statistics</h2>
+                <div id="stats-content">
+                    <!-- Statistics will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Week Modal -->
+        <div id="add-week-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" id="close-add-week-modal">&times;</span>
+                <h2>Add New Week</h2>
+                <form id="add-week-form">
+                    <div class="form-group">
+                        <label for="week-start-date">Start Date:</label>
+                        <input type="date" id="week-start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="week-end-date">End Date:</label>
+                        <input type="date" id="week-end-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="week-label">Custom Label (Optional):</label>
+                        <input type="text" id="week-label" placeholder="e.g., First week of October">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Week</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Expense Modal -->
+        <div id="add-expense-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" id="close-add-expense-modal">&times;</span>
+                <h2>Add Expense</h2>
+                <form id="add-expense-form">
+                    <div class="form-group">
+                        <label for="expense-date">Date:</label>
+                        <input type="date" id="expense-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-amount">Amount (£):</label>
+                        <input type="number" id="expense-amount" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-category">Category:</label>
+                        <select id="expense-category" required>
+                            <option value="">Select a category</option>
+                            <option value="🍔 Food">🍔 Food</option>
+                            <option value="⛽ Fuel">⛽ Fuel</option>
+                            <option value="🍻 Going out">🍻 Going out</option>
+                            <option value="🏠 Rent">🏠 Rent</option>
+                            <option value="⚡ Unexpected">⚡ Unexpected</option>
+                            <option value="📈 Investments">📈 Investments</option>
+                            <option value="💊 Health">💊 Health</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-description">Description (Optional):</label>
+                        <input type="text" id="expense-description" placeholder="e.g., Grocery shopping">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Expense</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Income Modal -->
+        <div id="add-income-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" id="close-add-income-modal">&times;</span>
+                <h2>Add Income</h2>
+                <form id="add-income-form">
+                    <div class="form-group">
+                        <label for="income-date">Date:</label>
+                        <input type="date" id="income-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="income-amount">Amount (£):</label>
+                        <input type="number" id="income-amount" step="0.01" min="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Income</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
